@@ -17,6 +17,9 @@ RasterImage BMP::load(const std::filesystem::path& imagePath) {
     file.read(reinterpret_cast<char*>(&fileHeader), HEADER_SIZE);
     file.read(reinterpret_cast<char*>(&infoHeader), INFORMATION_SIZE);
 
+    // Skipping empty up to start of raw data. 
+    file.seekg(fileHeader.data_offset, std::ios::beg);
+
     RasterImage image(infoHeader.width, infoHeader.height);
     int rowPadding = BMP::getPaddingSize(infoHeader.width);
 
