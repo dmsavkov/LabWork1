@@ -40,6 +40,12 @@ struct BMPInfoHeader {
     int32_t height;         // (4 bytes, signed int for orientation)
     uint16_t planes;        // Must be 1 (2 bytes)
     uint16_t bpp;           // Bits per pixel (24 for 24-bit image)
+    uint32_t compression;       // 0 = BI_RGB (no compression)
+    uint32_t image_size;        // may be 0 for BI_RGB, but better to fill
+    int32_t  x_pixels_per_meter;
+    int32_t  y_pixels_per_meter;
+    uint32_t colors_used;
+    uint32_t colors_important;
 }; // Total: 40 bytes
 
 #pragma pack(pop)

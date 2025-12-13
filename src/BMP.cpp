@@ -64,6 +64,12 @@ void BMP::save(const std::filesystem::path& outputPath, const Image& image) {
     infoHeader.height = height;
     infoHeader.planes = 1;
     infoHeader.bpp = 24;
+    infoHeader.compression = 0;       
+    infoHeader.image_size = dataSize;
+    infoHeader.x_pixels_per_meter = 0;
+    infoHeader.y_pixels_per_meter = 0;
+    infoHeader.colors_used = 0;
+    infoHeader.colors_important = 0;
 
     file.write(reinterpret_cast<const char*>(&fileHeader), HEADER_SIZE);
     file.write(reinterpret_cast<const char*>(&infoHeader), INFORMATION_SIZE);
