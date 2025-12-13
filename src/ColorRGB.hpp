@@ -1,3 +1,8 @@
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: RGB Color structure used to represent image pixels.
+
+
 #ifndef COLOR_HPP
 #define COLOR_HPP
 

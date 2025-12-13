@@ -1,3 +1,8 @@
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: image file handling class for BMP format.
+
+
 #ifndef BMPIMAGE_HPP
 #define BMPIMAGE_HPP
 

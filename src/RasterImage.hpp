@@ -1,3 +1,8 @@
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: RasterImage class implementated as an abstraction of Image for raster images.
+
+
 #ifndef RASTER_IMAGE_HPP
 #define RASTER_IMAGE_HPP
 

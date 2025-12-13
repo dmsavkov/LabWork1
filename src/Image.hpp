@@ -1,4 +1,7 @@
-// Pure abstraction Image.
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: pure abstraction Image class.
+
 #ifndef IMAGE_HPP
 #define IMAGE_HPP
 
