@@ -44,7 +44,8 @@
 *.bin
 *.pdf
 
-# executables
+# current
+/bmpImageProcessor
 /images/
 /output_images/
 /description.md
