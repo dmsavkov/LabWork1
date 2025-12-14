@@ -23,13 +23,19 @@ static void inspectTestImage(const RasterImage& img) {
 }
 
 TEST(BMP, LoadAndSaveBMP) {
-    std::filesystem::path input_path = "tests/data/image.bmp";
-    std::filesystem::path output_path = "tests/data/image.bmp";
+    std::filesystem::path input_path = "tests/image.bmp";
+    std::filesystem::path output_path = "tests/image.bmp";
 
-    RasterImage image = BMP::load(input_path);
-    inspectTestImage(image);
-    BMP::save(output_path, image);
+    RasterImage image = RasterImage(2, 2);
+    image.setPixel(0, 0, ColorRGB(255, 0, 0));     // Red
+    image.setPixel(1, 0, ColorRGB(0, 255, 0));     // Green
+    image.setPixel(0, 1, ColorRGB(0, 0, 255));     // Blue
+    image.setPixel(1, 1, ColorRGB(255, 255, 0));   // Yellow
+    BMP::save(input_path, image);
 
     RasterImage saved_image = BMP::load(output_path);
     inspectTestImage(saved_image);
+
+    // Clean up test file
+    std::filesystem::remove(input_path);
 }
