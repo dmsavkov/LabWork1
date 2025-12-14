@@ -4,13 +4,13 @@ CXX = g++
 CXXFLAGS = -Wall -g -std=c++17 -Isrc
 TEST_LIBS = -lgtest -lgtest_main -pthread
 
-CORE_SRCS = src/BMP.cpp
+CORE_SRCS = src/BMP.cpp src/ImageProcessor.cpp
 CORE_OBJS = $(CORE_SRCS:.cpp=.o)
 
 MAIN_SRC = src/main.cpp
 MAIN_OBJ = src/main.o
 
-TEST_SRC = tests/Images.cpp tests/BMP.cpp
+TEST_SRC = tests/Images.cpp tests/BMP.cpp tests/ImageProcessor.cpp
 TEST_OBJ = $(TEST_SRC:.cpp=.o)
 
 APP_NAME = bmpImageProcessor
