@@ -2,6 +2,7 @@
 #include "BMP.hpp"
 #include "RasterImage.hpp"
 #include <iostream>
+#include "ImageProcessor.hpp"
 
 static std::string readLine(const char* prompt) {
     std::cout << prompt;
@@ -12,14 +13,19 @@ static std::string readLine(const char* prompt) {
 
 int main () {
     std::filesystem::path image_path = readLine("Enter BMP image path (Linux style): ");
-    std::filesystem::path output_path = readLine("Enter output BMP image path (default: output_images/input_name): ");
-    
-    if (output_path.empty()) {
-        output_path = std::filesystem::path("output_images") / image_path.filename();
-    }
+    std::filesystem::path output_path = "output_images";
 
     RasterImage image = BMP::load(image_path);
-    BMP::save(output_path, image);
+    BMP::save(output_path / "default.bmp", image);
+
+    RasterImage gaussian_filtered = ImageProcessor::applyGaussianFilter(image);
+    BMP::save(output_path / "gaussian_filtered.bmp", gaussian_filtered);
+
+    RasterImage rotated_clockwise = ImageProcessor::rotate90Clockwise(image);
+    BMP::save(output_path / "rotated_clockwise.bmp", rotated_clockwise);
+
+    RasterImage rotated_anticlockwise = ImageProcessor::rotate90Antilockwise(image);
+    BMP::save(output_path / "rotated_anticlockwise.bmp", rotated_anticlockwise);
     
     return 0;
 }
