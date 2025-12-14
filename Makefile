@@ -1,22 +1,31 @@
-project = bmpImageProcessor
 CXX = g++
-CXXFLAGS = -std=c++17 -Wall -Wextra -Isrc
-SRC_DIR = src
 
-SRCS = $(SRC_DIR)/main.cpp \
-    $(SRC_DIR)/BMP.cpp 
+# -Isrc to point to include header files from src/
+CXXFLAGS = -Wall -g -std=c++17 -Isrc
+TEST_LIBS = -lgtest -lgtest_main -pthread
 
-OBJS = $(SRCS:.cpp=.o)
+CORE_SRCS = src/BMP.cpp
+CORE_OBJS = $(CORE_SRCS:.cpp=.o)
 
-.PHONY: all clean
+MAIN_SRC = src/main.cpp
+MAIN_OBJ = src/main.o
 
-all: $(project)
+TEST_SRC = tests/Images.cpp tests/BMP.cpp
+TEST_OBJ = $(TEST_SRC:.cpp=.o)
 
-$(project): $(OBJS)
-	$(CXX) $(CXXFLAGS) $(OBJS) -o $@
+APP_NAME = bmpImageProcessor
+TEST_NAME = run_tests
+
+all: $(APP_NAME) $(TEST_NAME)
+
+$(APP_NAME): $(CORE_OBJS) $(MAIN_OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $^
+
+$(TEST_NAME): $(CORE_OBJS) $(TEST_OBJ)
+	$(CXX) $(CXXFLAGS) -o $@ $^ $(TEST_LIBS)
 
 %.o: %.cpp
 	$(CXX) $(CXXFLAGS) -c $< -o $@
 
 clean:
-	rm -f $(OBJS) $(project)
+	rm -f src/*.o tests/*.o $(APP_NAME) $(TEST_NAME)

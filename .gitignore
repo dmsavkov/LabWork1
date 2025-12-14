@@ -46,6 +46,8 @@
 
 # current
 /bmpImageProcessor
+/run_tests
+
 /images/
 /output_images/
 /description.md
