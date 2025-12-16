@@ -10,24 +10,33 @@
 #include "ColorRGB.hpp"
 #include <vector>
 
-class RasterImage : public Image {
+class RasterImage : public Image
+{
 private:
     int w;
     int h;
     std::vector<ColorRGB> data;
 
 public:
-    RasterImage(int width, int height) 
+    RasterImage(int width, int height)
         : w(width), h(height), data(width * height) {}
 
-    int getWidth() const override { return w; }
-    int getHeight() const override { return h; }
-    
-    ColorRGB getPixel(int x, int y) const override {
+    int getWidth() const override
+    {
+        return w;
+    }
+    int getHeight() const override
+    {
+        return h;
+    }
+
+    ColorRGB getPixel(int x, int y) const override
+    {
         return data[y * w + x];
     }
-    
-    void setPixel(int x, int y, ColorRGB color) override {
+
+    void setPixel(int x, int y, ColorRGB color) override
+    {
         data[y * w + x] = color;
     }
 };

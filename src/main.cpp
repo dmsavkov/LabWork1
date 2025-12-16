@@ -9,14 +9,16 @@
 #include <iostream>
 #include "ImageProcessor.hpp"
 
-static std::string readLine(const char* prompt) {
+static std::string readLine(const char* prompt)
+{
     std::cout << prompt;
     std::string s;
     std::getline(std::cin, s);
     return s;
 }
 
-int main () {
+int main ()
+{
     std::filesystem::path image_path = readLine("Enter BMP image path (Linux style): ");
     std::filesystem::path output_path = "output_images";
 
@@ -31,6 +33,6 @@ int main () {
 
     RasterImage rotated_anticlockwise = ImageProcessor::rotate90Antilockwise(image);
     BMP::save(output_path / "rotated_anticlockwise.bmp", rotated_anticlockwise);
-    
+
     return 0;
 }

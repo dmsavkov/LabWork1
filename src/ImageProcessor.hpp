@@ -14,7 +14,8 @@
 // only to a little extent. Though, it simplifies implementation.
 // Otherwise, one should realize an initializer as a paramter into every method
 // which also requires modifying the Image abstraction and every derived class if done well.
-class ImageProcessor {
+class ImageProcessor
+{
 private:
     static ColorRGB getPixelWithBoundaryClamped(const Image&, int x, int y);
 public:

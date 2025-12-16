@@ -6,7 +6,8 @@
 #include "ColorRGB.hpp"
 #include "RasterImage.hpp"
 
-TEST(ColorRGB, ColorRGBInitialization) {
+TEST(ColorRGB, ColorRGBInitialization)
+{
     ColorRGB color1;
     EXPECT_EQ(color1.r, 0);
     EXPECT_EQ(color1.g, 0);
@@ -18,7 +19,8 @@ TEST(ColorRGB, ColorRGBInitialization) {
     EXPECT_EQ(color2.b, 64);
 }
 
-TEST(RasterImage, RasterImageBasicOperations) {
+TEST(RasterImage, RasterImageBasicOperations)
+{
     RasterImage img(2, 2);
     EXPECT_EQ(img.getWidth(), 2);
     EXPECT_EQ(img.getHeight(), 2);

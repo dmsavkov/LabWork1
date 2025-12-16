@@ -8,7 +8,8 @@
 
 #include <cstdint>
 
-struct ColorRGB {
+struct ColorRGB
+{
     uint8_t r;
     uint8_t g;
     uint8_t b;
@@ -16,7 +17,7 @@ struct ColorRGB {
     // Required for dynamic initialization.
     ColorRGB() : r(0), g(0), b(0) {}
 
-    ColorRGB(uint8_t red, uint8_t green, uint8_t blue) 
+    ColorRGB(uint8_t red, uint8_t green, uint8_t blue)
         : r(red), g(green), b(blue) {}
 };
 

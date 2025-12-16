@@ -8,7 +8,8 @@
 #include <cstdint>
 #include "ColorRGB.hpp"
 
-class Image {
+class Image
+{
 public:
     virtual ~Image() = default;
 
