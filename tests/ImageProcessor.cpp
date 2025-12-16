@@ -1,3 +1,7 @@
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: GoogleTest unit tests for ImageProcessor transformations and filtering.
+
 #include <gtest/gtest.h>
 #include "ColorRGB.hpp"
 #include "BMP.hpp"

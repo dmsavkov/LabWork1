@@ -1,7 +1,10 @@
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: GoogleTest unit tests for basic data types (ColorRGB) and RasterImage pixel access.
+
 #include <gtest/gtest.h>
 #include "ColorRGB.hpp"
 #include "RasterImage.hpp"
-
 
 TEST(ColorRGB, ColorRGBInitialization) {
     ColorRGB color1;

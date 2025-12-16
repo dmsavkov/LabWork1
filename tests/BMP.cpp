@@ -1,3 +1,8 @@
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: GoogleTest unit tests for BMP load/save (24-bit uncompressed) using a small
+//              generated image and round-trip verification.
+
 #include <gtest/gtest.h>
 #include "ColorRGB.hpp"
 #include "RasterImage.hpp"

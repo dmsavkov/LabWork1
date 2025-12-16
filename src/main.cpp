@@ -1,3 +1,8 @@
+// Author: Савков Дмитрий 25.Б81-мм
+// Contact: st140851@student.spbu.ru
+// Description: Program entry point. Loads a 24-bit BMP image, writes the original,
+//              rotated variants, and a Gaussian-filtered version to output_images/.
+
 #include <filesystem>
 #include "BMP.hpp"
 #include "RasterImage.hpp"

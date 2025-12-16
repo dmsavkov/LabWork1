@@ -1,3 +1,7 @@
+# Author: Савков Дмитрий 25.Б81-мм
+# Contact: st140851@student.spbu.ru
+# Description: Build rules for the LabWork1 project (main app + GoogleTest runner).
+
 CXX = g++
 
 # -Isrc to point to include header files from src/
